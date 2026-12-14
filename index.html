@@ -4,15 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>[IIDB262] 임솔민 202520283</title>
-    <link rel="stylesheet" href="./style/reset.css" />
     <link rel="stylesheet" href="./style/style.css" />
   </head>
-
   <body>
     <section class="section flow">
       <div class="wrapper flow">
         <main class="poster">
-          <!-- 그리드 -->
           <div class="grid" aria-hidden="true">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
             ><i></i> <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
@@ -30,7 +27,6 @@
             ><i></i><i></i><i></i> <i></i><i></i><i></i><i></i>
           </div>
 
-          <!-- 주변 보행자 인터랙션 -->
           <div class="people" role="group" aria-label="Interactive pedestrians">
             <i><input type="checkbox" aria-label="Person 1" /></i>
             <i><input type="checkbox" aria-label="Person 2" /></i>
@@ -40,7 +36,6 @@
             <i><input type="checkbox" aria-label="Person 6" /></i>
           </div>
 
-          <!-- 메인 인물 -->
           <div class="figure large" aria-hidden="true">
             <i class="base"></i>
             <i class="effect glitch"></i>
@@ -50,8 +45,6 @@
             <i class="effect thermal"></i>
             <i class="effect contour"></i>
           </div>
-
-          <!-- 작은 휴대폰 인물 -->
           <div class="figure small" aria-hidden="true">
             <i class="base"></i>
             <i class="effect glitch"></i>
@@ -62,7 +55,6 @@
             <i class="effect contour"></i>
           </div>
 
-          <!-- 감정 상태 선택 -->
           <div class="state-panel" role="group" aria-label="Emotional state">
             <input type="radio" name="emotion" id="state-auto" checked />
             <input type="radio" name="emotion" id="state-1" />
@@ -77,55 +69,42 @@
               class="state-heading"
               for="state-auto"
               title="Resume automatic playback"
+              >EMOTIONAL STATE</label
             >
-              EMOTIONAL STATE
-            </label>
-
-            <!-- 상태 숫자 및 좌우 화살표 -->
             <div class="state-readout">
               <span class="state-number"></span>
-
               <div class="state-arrows">
                 <div class="arrow-pair pair-1">
                   <label for="state-7" title="Previous state">‹</label>
                   <label for="state-2" title="Next state">›</label>
                 </div>
-
                 <div class="arrow-pair pair-2">
                   <label for="state-1" title="Previous state">‹</label>
                   <label for="state-3" title="Next state">›</label>
                 </div>
-
                 <div class="arrow-pair pair-3">
                   <label for="state-2" title="Previous state">‹</label>
                   <label for="state-4" title="Next state">›</label>
                 </div>
-
                 <div class="arrow-pair pair-4">
                   <label for="state-3" title="Previous state">‹</label>
                   <label for="state-5" title="Next state">›</label>
                 </div>
-
                 <div class="arrow-pair pair-5">
                   <label for="state-4" title="Previous state">‹</label>
                   <label for="state-6" title="Next state">›</label>
                 </div>
-
                 <div class="arrow-pair pair-6">
                   <label for="state-5" title="Previous state">‹</label>
                   <label for="state-7" title="Next state">›</label>
                 </div>
-
                 <div class="arrow-pair pair-7">
                   <label for="state-6" title="Previous state">‹</label>
                   <label for="state-1" title="Next state">›</label>
                 </div>
               </div>
             </div>
-
             <span class="state-name"></span>
-
-            <!-- 7단계 감정 선택 바 -->
             <div class="state-steps">
               <label for="state-1" title="State 1"></label>
               <label for="state-2" title="State 2"></label>
@@ -135,27 +114,18 @@
               <label for="state-6" title="State 6"></label>
               <label for="state-7" title="State 7"></label>
             </div>
-
             <label class="auto-return" for="state-auto">AUTO ↻</label>
           </div>
 
-          <!-- 메인 타이틀 -->
           <header class="title">
-            <h1>
-              <span>EMOTIONAL</span>
-              <span>STATES</span>
-            </h1>
-
+            <h1><span>EMOTIONAL</span><span>STATES</span></h1>
             <p class="subtitle">Contemporary Visual Art Exhibition</p>
           </header>
-
-          <!-- 전시 날짜 -->
           <div class="date">
             <span>2026</span>
             <strong>18-27<br />DEC</strong>
           </div>
 
-          <!-- 전시 설명 -->
           <aside class="information">
             <section>
               <h2>About the Exhibition</h2>
@@ -164,75 +134,257 @@
                 보이지 않는 내면을 새롭게 마주하는 경험을 제안한다.
               </p>
             </section>
-
             <section>
               <h2>01 — CONTRACTION</h2>
               <p>
                 수축하는 감정<br />
-
-                <label class="keyword k2" for="state-2"> Anxiety · 불안 </label
+                <label class="keyword k2" for="state-2">Anxiety · 불안</label
                 ><br />
-
-                <label class="keyword k6" for="state-6"> Pressure · 압박 </label
+                <label class="keyword k6" for="state-6">Pressure · 압박</label
                 ><br />
-
-                <label class="keyword k3" for="state-3">
-                  Loneliness · 고독 </label
+                <label class="keyword k3" for="state-3">Loneliness · 고독</label
                 ><br />
-
-                <label class="keyword k3" for="state-3"> Apathy · 무기력 </label
+                <label class="keyword k3" for="state-3">Apathy · 무기력</label
                 ><br />
-
-                <label class="keyword k2" for="state-2">
-                  Confusion · 혼란
-                </label>
+                <label class="keyword k2" for="state-2">Confusion · 혼란</label>
               </p>
             </section>
-
             <section>
               <h2>02 — EXPANSION</h2>
               <p>
                 확장하는 감정<br />
-
-                <label class="keyword k6" for="state-6"> Joy · 기쁨 </label
+                <label class="keyword k6" for="state-6">Joy · 기쁨</label><br />
+                <label class="keyword k5" for="state-5">Hope · 희망</label
                 ><br />
-
-                <label class="keyword k5" for="state-5"> Hope · 희망 </label
+                <label class="keyword k7" for="state-7"
+                  >Liberation · 해방감</label
                 ><br />
-
-                <label class="keyword k7" for="state-7">
-                  Liberation · 해방감 </label
+                <label class="keyword k4" for="state-4">Excitement · 설렘</label
                 ><br />
-
-                <label class="keyword k4" for="state-4">
-                  Excitement · 설렘 </label
-                ><br />
-
-                <label class="keyword k1" for="state-1">
-                  Serenity · 평온
-                </label>
+                <label class="keyword k1" for="state-1">Serenity · 평온</label>
               </p>
             </section>
-
             <section>
               <h2>Shaping Emotions</h2>
-              <p>
-                감정에 형태를 부여하다.<br />
-                Free Admission
-              </p>
+              <p>감정에 형태를 부여하다.<br />Free Admission</p>
             </section>
           </aside>
-
-          <!-- 전시 시간 및 장소 -->
           <footer class="time">
-            10:00 AM —<br />
-            06:00 PM<br />
-            Exhibition<br />
-            Hall 01<br />
-            Seoul, Korea
+            10:00 AM —<br />06:00 PM<br />Exhibition<br />Hall 01<br />Seoul,
+            Korea
           </footer>
         </main>
       </div>
+    </section>
+
+    <nav class="submission-nav" aria-label="Exhibition resources">
+      <button type="button" popovertarget="exhibition-menu">MENU / INFO</button>
+      <button type="button" popovertarget="image-lightbox">VIEW IMAGES</button>
+    </nav>
+
+    <aside
+      id="exhibition-menu"
+      class="submission-overlay"
+      popover
+      aria-labelledby="menu-title"
+    >
+      <button
+        type="button"
+        popovertarget="exhibition-menu"
+        popovertargetaction="hide"
+        autofocus
+      >
+        Close ×
+      </button>
+      <h2 id="menu-title">Exhibition menu</h2>
+      <p>EMOTIONAL STATES · 18–27 DEC 2026 · 10 AM–6 PM · Hall 01, Seoul</p>
+      <button type="button" popovertarget="image-lightbox">View artwork</button>
+      <button type="button" popovertarget="contrast-guide">
+        Style &amp; contrast guide
+      </button>
+    </aside>
+
+    <section
+      id="image-lightbox"
+      class="submission-overlay"
+      popover
+      aria-labelledby="image-title"
+    >
+      <button
+        type="button"
+        popovertarget="image-lightbox"
+        popovertargetaction="hide"
+        autofocus
+      >
+        Close ×
+      </button>
+      <h2 id="image-title">EMOTIONAL STATES — GALLERY</h2>
+      <fieldset class="art-gallery">
+        <legend>Select artwork (01–07)</legend>
+        <input
+          type="radio"
+          name="gallery"
+          id="art-1"
+          aria-label="HALFTONE"
+          checked
+        /><label for="art-1">01</label>
+        <input
+          type="radio"
+          name="gallery"
+          id="art-2"
+          aria-label="GLITCH"
+        /><label for="art-2">02</label>
+        <input
+          type="radio"
+          name="gallery"
+          id="art-3"
+          aria-label="X-RAY"
+        /><label for="art-3">03</label>
+        <input
+          type="radio"
+          name="gallery"
+          id="art-4"
+          aria-label="POINT CLOUD"
+        /><label for="art-4">04</label>
+        <input
+          type="radio"
+          name="gallery"
+          id="art-5"
+          aria-label="HOLOGRAM"
+        /><label for="art-5">05</label>
+        <input
+          type="radio"
+          name="gallery"
+          id="art-6"
+          aria-label="THERMAL"
+        /><label for="art-6">06</label>
+        <input
+          type="radio"
+          name="gallery"
+          id="art-7"
+          aria-label="CONTOUR"
+        /><label for="art-7">07</label>
+
+        <div class="art-slides">
+          <figure class="art-slide art-1">
+            <img
+              src="https://i.ibb.co/jk62WNRp/halftone-white-transparent.png"
+              alt="HALFTONE artwork"
+              loading="lazy"
+            />
+            <figcaption>01 / 07 — HALFTONE</figcaption>
+          </figure>
+          <figure class="art-slide art-2">
+            <img
+              src="https://i.ibb.co/XkpJy27H/e9ec5a7a-5790-42b3-aafc-b8d59a0de672.png"
+              alt="GLITCH artwork"
+              loading="lazy"
+            />
+            <figcaption>02 / 07 — GLITCH</figcaption>
+          </figure>
+          <figure class="art-slide art-3">
+            <img
+              src="https://i.ibb.co/KzcwCpQM/21b2fc65-4ea5-4018-a02e-be01af56a55a.png"
+              alt="X-RAY artwork"
+              loading="lazy"
+            />
+            <figcaption>03 / 07 — X-RAY</figcaption>
+          </figure>
+          <figure class="art-slide art-4">
+            <img
+              src="https://i.ibb.co/5gKkrJpd/62afaa7f-9767-4e86-856b-5874c88e7d76.png"
+              alt="POINT CLOUD artwork"
+              loading="lazy"
+            />
+            <figcaption>04 / 07 — POINT CLOUD</figcaption>
+          </figure>
+          <figure class="art-slide art-5">
+            <img
+              src="https://i.ibb.co/5xwBrLng/a506e3a5-c8f2-4a9a-a938-45864194d095.png"
+              alt="HOLOGRAM artwork"
+              loading="lazy"
+            />
+            <figcaption>05 / 07 — HOLOGRAM</figcaption>
+          </figure>
+          <figure class="art-slide art-6">
+            <img
+              src="https://i.ibb.co/7tVVN0Mg/0e88f515-6c0b-4f65-a07e-2971e31e0d4f.png"
+              alt="THERMAL artwork"
+              loading="lazy"
+            />
+            <figcaption>06 / 07 — THERMAL</figcaption>
+          </figure>
+          <figure class="art-slide art-7">
+            <img
+              src="https://i.ibb.co/6cT1X4ZW/2994b2db-491c-4996-875b-cbb65a8ddb47.png"
+              alt="CONTOUR artwork"
+              loading="lazy"
+            />
+            <figcaption>07 / 07 — CONTOUR</figcaption>
+          </figure>
+        </div>
+      </fieldset>
+    </section>
+
+    <section
+      id="contrast-guide"
+      class="submission-overlay"
+      popover
+      aria-labelledby="guide-title"
+    >
+      <button
+        type="button"
+        popovertarget="contrast-guide"
+        popovertargetaction="hide"
+        autofocus
+      >
+        Close ×
+      </button>
+      <h2 id="guide-title">Style &amp; contrast guide</h2>
+      <p>
+        Background #06050A · WCAG 2.x AA normal text ≥ 4.5:1 · APCA 0.0.98G
+        approximate Lc (negative = light text on dark).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Foreground</th>
+            <th>WCAG</th>
+            <th>APCA Lc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">White #FFFFFF</th>
+            <td>20.31:1</td>
+            <td>-107.8</td>
+          </tr>
+          <tr>
+            <th scope="row">Muted #DDDDDD</th>
+            <td>14.96:1</td>
+            <td>-86.0</td>
+          </tr>
+          <tr>
+            <th scope="row">Cyan #00E5FF</th>
+            <td>13.20:1</td>
+            <td>-79.0</td>
+          </tr>
+          <tr>
+            <th scope="row">Pink #FF80D5</th>
+            <td>9.00:1</td>
+            <td>-58.1</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Solid color pairs only; animated halftone text, image backgrounds and
+        transient states are not certified by these values. APCA suitability
+        depends on font size and weight.
+      </p>
+      <p>
+        Type tokens: --step--1 to --step-5. Motion: --duration-fast,
+        --duration-medium, --duration-hover, --ease-standard, --ease-smooth.
+      </p>
     </section>
   </body>
 </html>
