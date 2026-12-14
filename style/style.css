@@ -147,6 +147,8 @@
   .base {
     background-image: url(https://i.ibb.co/jk62WNRp/halftone-white-transparent.png);
     --dot: 100%;
+  }
+  .large .base {
     animation: base 35s calc(4.5s + var(--offset, 0s)) linear infinite;
   }
   .figure i {
@@ -2412,8 +2414,14 @@
       appear 0.35s calc(var(--delay, 0s) * 1.5) both,
       people-color 35s 4.5s linear infinite;
   }
-  .figure.small {
-    --offset: 0s;
+  .figure.small .base {
+    filter: grayscale(1);
+    animation: people-color 35s 4.5s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .figure.small .base {
+      animation: none;
+    }
   }
   @keyframes people-color {
     0% {
@@ -2756,7 +2764,7 @@
       input[id^="state-"]:checked:not(#state-auto),
       .information label[for^="state-"]:hover
     )
-    .figure
+    .figure.large
     i {
     animation: none;
     opacity: 0;
@@ -2782,8 +2790,7 @@
       input[id^="state-"]:checked:not(#state-auto),
       .information label[for^="state-"]:hover
     )
-    .people
-    i {
+    :is(.people i, .figure.small .base) {
     animation: none;
     opacity: 1;
     --people-dot: 100%;
@@ -2802,7 +2809,7 @@
       :has(#state-1:checked):not(:has(.information label[for^="state-"]:hover)),
       :has(.information label[for="state-1"]:hover)
     )
-    .figure
+    .figure.large
     .base {
     opacity: 1;
     --dot: 100%;
@@ -2822,7 +2829,7 @@
       :has(#state-2:checked):not(:has(.information label[for^="state-"]:hover)),
       :has(.information label[for="state-2"]:hover)
     )
-    .figure
+    .figure.large
     .glitch {
     opacity: 1;
     --dot: 100%;
@@ -2842,7 +2849,7 @@
       :has(#state-3:checked):not(:has(.information label[for^="state-"]:hover)),
       :has(.information label[for="state-3"]:hover)
     )
-    .figure
+    .figure.large
     .xray {
     opacity: 1;
     --dot: 100%;
@@ -2862,7 +2869,7 @@
       :has(#state-4:checked):not(:has(.information label[for^="state-"]:hover)),
       :has(.information label[for="state-4"]:hover)
     )
-    .figure
+    .figure.large
     .pointcloud {
     opacity: 1;
     --dot: 100%;
@@ -2882,7 +2889,7 @@
       :has(#state-5:checked):not(:has(.information label[for^="state-"]:hover)),
       :has(.information label[for="state-5"]:hover)
     )
-    .figure
+    .figure.large
     .hologram {
     opacity: 1;
     --dot: 100%;
@@ -2902,7 +2909,7 @@
       :has(#state-6:checked):not(:has(.information label[for^="state-"]:hover)),
       :has(.information label[for="state-6"]:hover)
     )
-    .figure
+    .figure.large
     .thermal {
     opacity: 1;
     --dot: 100%;
@@ -2922,7 +2929,7 @@
       :has(#state-7:checked):not(:has(.information label[for^="state-"]:hover)),
       :has(.information label[for="state-7"]:hover)
     )
-    .figure
+    .figure.large
     .contour {
     opacity: 1;
     --dot: 100%;
