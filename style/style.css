@@ -12,7 +12,7 @@
     --color-text: var(--white);
     --color-muted: var(--muted);
     --color-accent: var(--cyan);
-    --color-accent-mobile: var(--magenta);
+    --color-accent-mobile: oklch(0.7694746 0.1816161 341.54567);
     --duration-fast: 0.35s;
     --duration-medium: 0.55s;
     --duration-hover: 0.65s;
@@ -20,37 +20,37 @@
     --ease-smooth: ease-in-out;
   }
   .poster {
-    --step-5: 4.86cqw;
-    --step-3: 2.08cqw;
-    --step-1: 1.11cqw;
-    --step-0: 0.97cqw;
-    --step-2: 1.74cqw;
-    --step-4: 3.75cqw;
-    --step--1: 0.85cqw;
-    --step-state-size: 3.1cqw;
+    --step-5: clamp(2.75rem, 4.86cqw, 5.625rem);
+    --step-3: clamp(1.375rem, 2.08cqw, 2.375rem);
+    --step-1: clamp(0.9375rem, 1.11cqw, 1.375rem);
+    --step-0: clamp(0.8125rem, 0.97cqw, 1.1875rem);
+    --step-2: clamp(1.1875rem, 1.74cqw, 2rem);
+    --step-4: clamp(1.875rem, 3.75cqw, 4.0625rem);
+    --step--1: clamp(0.6875rem, 0.85cqw, 1rem);
+    --step-state-size: clamp(1.875rem, 3.1cqw, 3.625rem);
   }
   @media (min-width: 600px) and (max-width: 1023px) {
     .poster {
-      --step-5: 4.68cqw;
-      --step-3: 1.95cqw;
-      --step-1: 1.82cqw;
-      --step-0: 1.56cqw;
-      --step-2: 1.74cqw;
-      --step-4: 3.75cqw;
-      --step--1: 1.15cqw;
-      --step-state-size: 3.2cqw;
+      --step-5: clamp(1.625rem, 4.68cqw, 3rem);
+      --step-3: clamp(1rem, 1.95cqw, 1.5rem);
+      --step-1: clamp(0.875rem, 1.82cqw, 1.25rem);
+      --step-0: clamp(0.8125rem, 1.56cqw, 1.0625rem);
+      --step-2: clamp(1rem, 1.74cqw, 1.5rem);
+      --step-4: clamp(1.4375rem, 3.75cqw, 2.5rem);
+      --step--1: clamp(0.6875rem, 1.15cqw, 0.9375rem);
+      --step-state-size: clamp(1.5rem, 3.2cqw, 2.375rem);
     }
   }
   @media (max-width: 599px) {
     .poster {
-      --step-5: 5.6cqw;
-      --step-3: 2.08cqw;
-      --step-1: 3.2cqw;
-      --step-0: 2.67cqw;
-      --step-2: 1.74cqw;
-      --step-4: 3.75cqw;
-      --step--1: 2.1cqw;
-      --step-state-size: 5.5cqw;
+      --step-5: clamp(1.3125rem, 5.6cqw, 2.125rem);
+      --step-3: clamp(1.0625rem, 4.3cqw, 1.625rem);
+      --step-1: clamp(0.6875rem, 3.2cqw, 1.1875rem);
+      --step-0: clamp(0.625rem, 2.67cqw, 1rem);
+      --step-2: clamp(0.9375rem, 3.8cqw, 1.4375rem);
+      --step-4: clamp(1.1875rem, 4.8cqw, 1.875rem);
+      --step--1: clamp(0.6875rem, 2.1cqw, 0.9375rem);
+      --step-state-size: clamp(1.5rem, 5.5cqw, 2.375rem);
     }
   }
 }
@@ -70,6 +70,10 @@
     color: var(--color-text);
     font-family: Arial, sans-serif;
   }
+  body {
+    position: relative;
+    isolation: isolate;
+  }
   h1,
   h2,
   p {
@@ -81,10 +85,11 @@
     min-height: 100svh;
     display: grid;
     place-items: center;
+    position: relative;
   }
   .wrapper {
     width: 100%;
-    max-width: calc(100svh * 1.6);
+    max-width: none;
   }
   .poster {
     display: block;
@@ -289,55 +294,30 @@
     }
   }
   @media (min-width: 600px) and (max-width: 1023px) {
-    .wrapper {
-      max-width: 768px;
-    }
-    .poster {
-      aspect-ratio: 768/1024;
-    }
     .date,
     .time {
       display: none;
     }
-    .title h1 {
-      font-size: var(--step-5);
-    }
     .subtitle {
-      font-size: var(--step-3);
       margin-top: 1.95cqw;
     }
     .information h2 {
-      font-size: var(--step-1);
       margin-bottom: 1.95cqw;
-    }
-    .information p {
-      font-size: var(--step-0);
     }
     .poster {
       --dot-size: 6px;
     }
   }
   @media (max-width: 599px) {
-    .wrapper {
-      max-width: 100%;
-    }
-    .poster {
-      aspect-ratio: 375/812;
-    }
     .date,
     .time,
     .subtitle {
       display: none;
     }
-    .title h1 {
-      font-size: var(--step-5);
-    }
     .information h2 {
-      font-size: var(--step-1);
       margin-bottom: 2.67cqw;
     }
     .information p {
-      font-size: var(--step-0);
       line-height: 1.2;
     }
     .information section {
@@ -2077,20 +2057,24 @@
     padding: 0;
     margin: 0;
     min-height: 100svh;
-    place-items: center;
-    background: var(--color-bg);
+    place-items: start center;
+    background: transparent;
   }
   html body .section .wrapper {
+    position: relative;
+    z-index: 1;
+    mix-blend-mode: screen;
+    min-width: 0;
     width: 100%;
     padding: 0;
     margin: 0;
-    max-width: min(100vw, 160svh);
+    max-width: none;
   }
   html body .poster {
     width: 100%;
     margin: 0;
     padding: 0;
-    background: var(--color-bg);
+    background: transparent;
     display: block;
     position: relative;
     aspect-ratio: 1440/900;
@@ -2128,22 +2112,6 @@
   }
   .poster .information p {
     font-weight: 400;
-  }
-  @media (max-width: 1023px) {
-    html body .section .wrapper {
-      max-width: 768px;
-    }
-    html body .poster {
-      aspect-ratio: 768/1024;
-    }
-  }
-  @media (max-width: 599px) {
-    html body .section .wrapper {
-      max-width: 375px;
-    }
-    html body .poster {
-      aspect-ratio: 375/812;
-    }
   }
   .grid i {
     & {
@@ -2472,8 +2440,8 @@
     inherits: false;
     initial-value: 1px;
   }
-  .poster::before,
-  .poster::after {
+  body::before,
+  body::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -2486,11 +2454,11 @@
       )
       0 0 / 9px 9px;
   }
-  .poster::before {
+  body::before {
     --wave-dot: 0.65px;
     opacity: 0.16;
   }
-  .poster::after {
+  body::after {
     --wave-dot: 2px;
     opacity: 0.38;
     mask-image:
@@ -2509,7 +2477,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .poster::after {
+    body::after {
       animation: none;
     }
   }
@@ -2675,7 +2643,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .poster::before,
     .state-panel,
     .state-number,
     .state-number::before,
@@ -2684,7 +2651,7 @@
       animation: none;
       opacity: 1;
     }
-    .poster::before {
+    body::before {
       opacity: 0.15;
     }
   }
@@ -3187,47 +3154,9 @@
       background-image: none;
     }
   }
-}
-@layer utilities {
-  .poster:has(.state-panel input:focus-visible) .state-panel,
-  .poster .people i:has(input:focus-visible) {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-  .state-panel label:active,
-  .information label:active,
-  .people i:active {
-    opacity: 0.7;
-  }
-  /* Container-based adjustment for compact poster controls */
-  @container (max-width: 375px) {
-    .state-steps {
-      gap: 2px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .poster *,
-    .poster *::before,
-    .poster *::after {
-      animation-duration: 0s !important;
-      animation-delay: 0s !important;
-      transition-duration: 0s !important;
-    }
-    .poster .grid i,
-    .poster .information section {
-      opacity: 1;
-      animation: none;
-    }
-  }
-}
-/* Submission: accessible color pair and native overlays */
-@layer tokens {
-  :root {
-    --color-accent-mobile: oklch(0.7694746 0.1816161 341.54567);
-  }
-}
-@layer components {
   .submission-nav {
+    position: relative;
+    z-index: 1;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -3293,29 +3222,6 @@
       max-height: 100dvh;
     }
   }
-}
-@layer utilities {
-  .submission-nav button:hover,
-  .submission-overlay button:hover {
-    color: var(--color-accent);
-  }
-  .submission-nav button:focus-visible,
-  .submission-overlay button:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
-  .submission-nav button:active,
-  .submission-overlay button:active {
-    opacity: 0.8;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .submission-nav button,
-    .submission-overlay button {
-      transition: none;
-    }
-  }
-}
-@layer components {
   .art-gallery {
     border: 0;
     padding: 0;
@@ -3380,4 +3286,157 @@
       transition: none;
     }
   }
+  .poster .information p {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .poster .information h2 {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 1023px) {
+    /* Keep the information's top margin inside the poster. */
+    html body .poster {
+      display: flow-root;
+      height: auto;
+      aspect-ratio: auto;
+      min-height: calc(100vw * 1024 / 768);
+    }
+    .poster .information {
+      position: relative;
+      inset: auto;
+      height: auto;
+      padding-bottom: 3cqw;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .poster .information {
+      margin: 0 0 0 70.5729cqw;
+      padding-top: 70.5729cqw;
+    }
+  }
+  @media (max-width: 599px) {
+    html body .poster {
+      min-height: calc(100vw * 812 / 375);
+    }
+    .poster .information {
+      margin: 0 0 0 60.8cqw;
+      padding-top: 116cqw;
+      padding-bottom: 2cqw;
+    }
+    .poster .information section {
+      margin-bottom: 2.5cqw;
+    }
+    .poster .information section:last-child {
+      margin-bottom: 0;
+    }
+    .poster .information p {
+      line-height: 1.2;
+      overflow-wrap: normal;
+    }
+    .poster .information h2 {
+      line-height: 1.2;
+      margin-bottom: 2cqw;
+    }
+    .poster .title h1 {
+      letter-spacing: -0.04em;
+    }
+    .poster .state-panel {
+      --state-w: 25cqw;
+      --state-label: clamp(8px, 2.4cqw, 13px);
+      --state-size: clamp(17px, 5.5cqw, 30px);
+    }
+    .state-panel .state-heading {
+      margin-bottom: 0.3em;
+      letter-spacing: 0.025em;
+    }
+    .state-panel .state-readout {
+      justify-content: flex-start;
+      gap: 0.65em;
+    }
+    .state-panel .arrow-pair label {
+      font-size: 1.2em;
+    }
+    .state-panel .state-name {
+      margin-top: 0.3em;
+    }
+    .state-panel .state-steps {
+      margin-top: 0.35em;
+    }
+    .state-panel .auto-return {
+      margin-top: 0.2em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .poster .information {
+      animation: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    /* The poster is the fluid sizing container for every grid module. */
+    .poster {
+      --side-gap: 1.5277667cqw;
+    }
+    .poster .date,
+    .poster .title {
+      left: var(--side-gap);
+    }
+    .poster .information,
+    .poster .time {
+      left: auto;
+      right: var(--side-gap);
+    }
+  }
 }
+@layer utilities {
+  .poster:has(.state-panel input:focus-visible) .state-panel,
+  .poster .people i:has(input:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .state-panel label:active,
+  .information label:active,
+  .people i:active {
+    opacity: 0.7;
+  }
+  /* Container-based adjustment for compact poster controls */
+  @container (max-width: 375px) {
+    .state-steps {
+      gap: 2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .poster *,
+    .poster *::before,
+    .poster *::after {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
+      transition-duration: 0s !important;
+    }
+    .poster .grid i,
+    .poster .information section {
+      opacity: 1;
+      animation: none;
+    }
+  }
+  .submission-nav button:hover,
+  .submission-overlay button:hover {
+    color: var(--color-accent);
+  }
+  .submission-nav button:focus-visible,
+  .submission-overlay button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .submission-nav button:active,
+  .submission-overlay button:active {
+    opacity: 0.8;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .submission-nav button,
+    .submission-overlay button {
+      transition: none;
+    }
+  }
+}
+/* Submission: accessible color pair and native overlays */
