@@ -1,3 +1,4 @@
+/* ===== 01. CSS 레이어 및 디자인 토큰 ===== */
 @layer reset, tokens, base, layout, components, utilities;
 @import url("./reset.css") layer(reset);
 @layer tokens {
@@ -19,6 +20,7 @@
     --ease-standard: ease;
     --ease-smooth: ease-in-out;
   }
+  /* ===== 02. 타입 스케일과 반응형 단위 ===== */
   .poster {
     --step-5: clamp(2.75rem, 4.86cqw, 5.625rem);
     --step-3: clamp(1.375rem, 2.08cqw, 2.375rem);
@@ -29,6 +31,7 @@
     --step--1: clamp(0.6875rem, 0.85cqw, 1rem);
     --step-state-size: clamp(1.875rem, 3.1cqw, 3.625rem);
   }
+  /* ===== 태블릿 타입 스케일 ===== */
   @media (min-width: 600px) and (max-width: 1023px) {
     .poster {
       --step-5: clamp(1.625rem, 4.68cqw, 3rem);
@@ -41,6 +44,7 @@
       --step-state-size: clamp(1.5rem, 3.2cqw, 2.375rem);
     }
   }
+  /* ===== 모바일 타입 스케일 ===== */
   @media (max-width: 599px) {
     .poster {
       --step-5: clamp(1.3125rem, 5.6cqw, 2.125rem);
@@ -54,6 +58,7 @@
     }
   }
 }
+/* ===== 03. 기본 스타일 및 전체 레이아웃 ===== */
 @layer base {
   @property --dot {
     syntax: "<percentage>";
@@ -100,6 +105,7 @@
     isolation: isolate;
   }
 }
+/* ===== 04. 모듈 그리드 및 인물 기본 설정 ===== */
 @layer components {
   .grid,
   .people {
@@ -129,6 +135,7 @@
   .small {
     display: none;
   }
+  /* ===== 이미지 레이어 및 마스크 ===== */
   .figure i {
     position: absolute;
     inset: 0;
@@ -179,6 +186,7 @@
     --phase: 25s;
     background-image: url(https://i.ibb.co/6cT1X4ZW/2994b2db-491c-4996-875b-cbb65a8ddb47.png);
   }
+  /* ===== 타이포그래피 및 전시 정보 ===== */
   .title,
   .information,
   .date,
@@ -244,6 +252,7 @@
     line-height: 1.2;
     white-space: nowrap;
   }
+  /* ===== 06. 기본 등장 애니메이션 ===== */
   @keyframes appear {
     from {
       opacity: 0;
@@ -260,6 +269,7 @@
       clip-path: inset(0);
     }
   }
+  /* ===== 07. 인물 이미지 자동 전환 ===== */
   @keyframes base {
     0% {
       opacity: 1;
@@ -293,6 +303,7 @@
       animation-timing-function: ease-in-out;
     }
   }
+  /* ===== 05. 반응형 레이아웃 ===== */
   @media (min-width: 600px) and (max-width: 1023px) {
     .date,
     .time {
@@ -327,6 +338,7 @@
       --dot-size: 5px;
     }
   }
+  /* ===== 데스크톱 레이아웃 ===== */
   @media (min-width: 1024px) {
     .grid i {
       inset: 0;
@@ -510,6 +522,7 @@
         background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 70.183 1440 900%22 fill=%22none%22%3E%3Crect x=%22523.5%22 y=%22350.683%22 width=%22284%22 height=%22282%22 stroke=%22white%22/%3E%3C/svg%3E");
       }
     }
+    /* ===== 인물 위치와 크기 ===== */
     .people i:nth-child(1) {
       display: block;
       inset: 48.125cqw auto auto 45.1389333cqw;
@@ -592,6 +605,7 @@
       width: 12.3611cqw;
       height: 12.3611cqw;
     }
+    /* ===== 이미지 클리핑 ===== */
     .people i:nth-child(1) {
       clip-path: polygon(
         evenodd,
@@ -670,6 +684,7 @@
       clip-path: polygon(evenodd, 100% 0%, 100% 100%, 0% 100%, 0% 0%);
     }
   }
+  /* ===== 태블릿 레이아웃 ===== */
   @media (min-width: 600px) and (max-width: 1023px) {
     .grid i {
       border: 0;
@@ -1137,6 +1152,7 @@
       );
     }
   }
+  /* ===== 모바일 레이아웃 ===== */
   @media (max-width: 599px) {
     .grid i {
       &:nth-child(n + 85):nth-child(-n + 124) {
@@ -2051,6 +2067,7 @@
       );
     }
   }
+  /* ===== 레이아웃 보정 ===== */
   html body .section {
     display: grid;
     width: 100%;
@@ -2113,6 +2130,7 @@
   .poster .information p {
     font-weight: 400;
   }
+  /* ===== 그리드 순차 등장 ===== */
   .grid i {
     & {
       transform-origin: 0 0;
@@ -2181,6 +2199,7 @@
   .figure {
     mix-blend-mode: screen;
   }
+  /* ===== 인물 분할 등장 ===== */
   @property --reveal0 {
     syntax: "<number>";
     inherits: false;
@@ -2374,6 +2393,7 @@
       opacity: 0;
     }
   }
+  /* ===== 작은 인물 도트 및 색상 ===== */
   @property --people-dot {
     syntax: "<percentage>";
     inherits: false;
@@ -2435,6 +2455,7 @@
     }
   }
   /* Moving halftone field: fixed spacing, changing dot radius */
+  /* ===== 08. 배경 및 타이포그래피 도트 효과 ===== */
   @property --wave-dot {
     syntax: "<length>";
     inherits: false;
@@ -2515,6 +2536,7 @@
       --type-dot: 100%;
     }
   }
+  /* ===== 09. 감정 상태 자동 재생 ===== */
   .state-panel {
     position: absolute;
     z-index: 5;
@@ -2655,6 +2677,7 @@
       opacity: 0.15;
     }
   }
+  /* ===== 인물별 등장 지연 ===== */
   .people i:nth-child(1) {
     --delay: 0.22s;
   }
@@ -2695,6 +2718,7 @@
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+  /* ===== 감정 상태 수동 전환 ===== */
   .state-readout {
     display: flex;
     align-items: center;
@@ -2927,6 +2951,7 @@
   .auto-return:hover {
     opacity: 0.65;
   }
+  /* ===== 상태 표시 바 및 AUTO ===== */
   .state-steps {
     display: flex;
     gap: 3px;
@@ -2960,6 +2985,7 @@
   .information label:hover {
     color: var(--color-accent);
   }
+  /* ===== 10. 작은 인물 인터랙션 ===== */
   .people i {
     pointer-events: auto;
     cursor: pointer;
@@ -2984,6 +3010,7 @@
   .poster .people i:focus-within {
     outline: 1px dotted var(--color-text);
   }
+  /* ===== 반응형 상태 패널 ===== */
   @media (max-width: 1023px) {
     .state-panel {
       line-height: 1.2;
@@ -3022,6 +3049,7 @@
       color: var(--color-accent-mobile);
     }
   }
+  /* ===== 감정 키워드 동기화 ===== */
   .poster:has(#state-1:checked) .state-steps label:nth-child(1)::before {
     opacity: 1;
   }
@@ -3065,6 +3093,7 @@
     font-weight: 700;
   }
   /* Empty desktop cells respond without moving any grid lines. */
+  /* ===== 그리드 호버 인터랙션 ===== */
   @media (min-width: 1024px) {
     .grid i::after {
       content: none;
@@ -3154,6 +3183,7 @@
       background-image: none;
     }
   }
+  /* ===== 11. 메뉴 오버레이 및 이미지 갤러리 ===== */
   .submission-nav {
     position: relative;
     z-index: 1;
@@ -3222,6 +3252,7 @@
       max-height: 100dvh;
     }
   }
+  /* ===== 갤러리 이미지 선택 ===== */
   .art-gallery {
     border: 0;
     padding: 0;
@@ -3286,6 +3317,7 @@
       transition: none;
     }
   }
+  /* ===== 12. 최종 반응형 보정 및 접근성 ===== */
   .poster .information p {
     line-height: 1.4;
     overflow-wrap: anywhere;
@@ -3388,6 +3420,7 @@
     }
   }
 }
+/* ===== 키보드 접근성 및 모션 설정 ===== */
 @layer utilities {
   .poster:has(.state-panel input:focus-visible) .state-panel,
   .poster .people i:has(input:focus-visible) {
