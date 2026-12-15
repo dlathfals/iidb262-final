@@ -254,7 +254,7 @@
     line-height: 1.2;
     white-space: nowrap;
   }
-  /* ===== 06. 기본 등장 애니메이션 ===== */
+  /* ===== 05. 기본 등장 애니메이션 ===== */
   @keyframes appear {
     from {
       opacity: 0;
@@ -271,7 +271,7 @@
       clip-path: inset(0);
     }
   }
-  /* ===== 07. 인물 이미지 자동 전환 ===== */
+  /* ===== 06. 인물 이미지 자동 전환 ===== */
   @keyframes base {
     0% {
       opacity: 1;
@@ -305,7 +305,7 @@
       animation-timing-function: ease-in-out;
     }
   }
-  /* ===== 05. 반응형 레이아웃 ===== */
+  /* ===== 07. 반응형 레이아웃 ===== */
   @media (min-width: 600px) and (max-width: 1023px) {
     .date,
     .time {
@@ -2069,7 +2069,7 @@
       );
     }
   }
-  /* ===== 레이아웃 보정 ===== */
+  /* ===== 08. 레이아웃 보정 ===== */
   html body .section {
     display: grid;
     width: 100%;
@@ -2132,7 +2132,7 @@
   .poster .information p {
     font-weight: 400;
   }
-  /* ===== 그리드 순차 등장 ===== */
+  /* ===== 09. 그리드 순차 등장 ===== */
   .grid i {
     & {
       transform-origin: 0 0;
@@ -2201,7 +2201,7 @@
   .figure {
     mix-blend-mode: screen;
   }
-  /* ===== 인물 분할 등장 ===== */
+  /* ===== 10. 인물 분할 등장 ===== */
   @property --reveal0 {
     syntax: "<number>";
     inherits: false;
@@ -2395,7 +2395,7 @@
       opacity: 0;
     }
   }
-  /* ===== 작은 인물 도트 및 색상 ===== */
+  /* ===== 11. 작은 인물 도트 및 색상 ===== */
   @property --people-dot {
     syntax: "<percentage>";
     inherits: false;
@@ -2463,7 +2463,7 @@
     }
   }
   /* Moving halftone field: fixed spacing, changing dot radius */
-  /* ===== 08. 배경 및 타이포그래피 도트 효과 ===== */
+  /* ===== 12. 배경 및 타이포그래피 도트 효과 ===== */
   @property --wave-dot {
     syntax: "<length>";
     inherits: false;
@@ -2544,7 +2544,7 @@
       --type-dot: 100%;
     }
   }
-  /* ===== 09. 감정 상태 자동 재생 ===== */
+  /* ===== 13. 감정 상태 자동 재생 ===== */
   .state-panel {
     position: absolute;
     z-index: 5;
@@ -2685,7 +2685,7 @@
       opacity: 0.15;
     }
   }
-  /* ===== 인물별 등장 지연 ===== */
+  /* ===== 14. 인물별 등장 지연 ===== */
   .people i:nth-child(1) {
     --delay: 0.22s;
   }
@@ -2726,7 +2726,7 @@
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
-  /* ===== 감정 상태 수동 전환 ===== */
+  /* ===== 15. 감정 상태 수동 전환 ===== */
   .state-readout {
     display: flex;
     align-items: center;
@@ -2958,7 +2958,7 @@
   .auto-return:hover {
     opacity: 0.65;
   }
-  /* ===== 상태 표시 바 및 AUTO ===== */
+  /* ===== 16. 상태 표시 바 및 AUTO ===== */
   .state-steps {
     display: flex;
     gap: 3px;
@@ -2992,7 +2992,7 @@
   .information label:hover {
     color: var(--color-accent);
   }
-  /* ===== 10. 작은 인물 인터랙션 ===== */
+  /* ===== 17. 작은 인물 인터랙션 ===== */
   .people i {
     pointer-events: auto;
     cursor: pointer;
@@ -3017,7 +3017,7 @@
   .poster .people i:focus-within {
     outline: 1px dotted var(--color-text);
   }
-  /* ===== 반응형 상태 패널 ===== */
+  /* ===== 18. 반응형 상태 패널 ===== */
   @media (max-width: 1023px) {
     .state-panel {
       line-height: 1.2;
@@ -3056,7 +3056,7 @@
       color: var(--color-accent-mobile);
     }
   }
-  /* ===== 감정 키워드 동기화 ===== */
+  /* ===== 19. 감정 키워드 동기화 ===== */
   .poster:has(#state-1:checked) .state-steps label:nth-child(1)::before {
     opacity: 1;
   }
@@ -3100,7 +3100,7 @@
     font-weight: 700;
   }
   /* Empty desktop cells respond without moving any grid lines. */
-  /* ===== 그리드 호버 인터랙션 ===== */
+  /* ===== 20. 그리드 호버 인터랙션 ===== */
   @media (min-width: 1024px) {
     .grid i::after {
       content: none;
@@ -3190,7 +3190,7 @@
       background-image: none;
     }
   }
-  /* ===== 11. 메뉴 오버레이 및 이미지 갤러리 ===== */
+  /* ===== 21. 메뉴 오버레이 및 이미지 갤러리 ===== */
   .submission-nav {
     position: relative;
     z-index: 1;
@@ -3324,7 +3324,7 @@
       transition: none;
     }
   }
-  /* ===== 12. 최종 반응형 보정 및 접근성 ===== */
+  /* ===== 22. 최종 반응형 보정 및 접근성 ===== */
   .poster .information p {
     line-height: 1.4;
     overflow-wrap: anywhere;
@@ -3427,7 +3427,7 @@
     }
   }
 }
-/* ===== 키보드 접근성 및 모션 설정 ===== */
+/* ===== 23. 키보드 접근성 및 모션 설정 ===== */
 @layer utilities {
   .poster:has(.state-panel input:focus-visible) .state-panel,
   .poster .people i:has(input:focus-visible) {
